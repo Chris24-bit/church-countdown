@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>The Potter's House | Welcome to Church</title>
 
 <style>
@@ -15,9 +13,8 @@
 }
 
 :root {
-  --navy: #071b3e;
-  --gold: #ffd65b;
-  --cream: #fff6e5;
+  --gold: #ffd66b;
+  --cream: #fff4e8;
 }
 
 body {
@@ -32,54 +29,52 @@ body {
 
   text-align: center;
   font-family: Arial, sans-serif;
-  color: var(--navy);
+  color: #ffffff;
 
-  background:
-    radial-gradient(
-      ellipse at 10% 55%,
-      #fff6c5 0%,
-      #ffce78 20%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 80% 25%,
-      #a4d5ff 0%,
-      transparent 45%
-    ),
-    linear-gradient(
-      180deg,
-      #2474b5 0%,
-      #b5d8f0 38%,
-      #ffe1a0 72%,
-      #e8a36e 100%
-    );
+  background: linear-gradient(
+    135deg,
+    #3b030b,
+    #8b101d,
+    #bd2933,
+    #4a0712,
+    #3b030b
+  );
+  background-size: 300% 300%;
+  animation: redGlow 14s ease-in-out infinite;
 }
 
-/* Sunrise clouds */
+/* Slowly moving red glow */
+@keyframes redGlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
+/* Soft festive lights */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -10%;
   pointer-events: none;
+  z-index: 0;
 
   background:
-    radial-gradient(
-      ellipse at 10% 12%,
-      rgba(255,255,255,.8),
-      transparent 20%
-    ),
-    radial-gradient(
-      ellipse at 85% 10%,
-      rgba(255,255,255,.65),
-      transparent 20%
-    );
+    radial-gradient(circle at 8% 16%, rgba(255,224,150,.8) 0 2px, transparent 5px),
+    radial-gradient(circle at 18% 30%, rgba(255,245,215,.6) 0 2px, transparent 5px),
+    radial-gradient(circle at 30% 12%, rgba(255,224,150,.7) 0 2px, transparent 5px),
+    radial-gradient(circle at 72% 20%, rgba(255,245,215,.7) 0 2px, transparent 5px),
+    radial-gradient(circle at 88% 35%, rgba(255,224,150,.8) 0 2px, transparent 5px),
+    radial-gradient(circle at 94% 12%, rgba(255,245,215,.6) 0 2px, transparent 5px);
 
-  z-index: 0;
+  animation: lightsDrift 10s ease-in-out infinite alternate;
 }
 
-/* Mountain scenery */
+@keyframes lightsDrift {
+  from { transform: translate3d(-1%, -1%, 0); opacity: .65; }
+  to   { transform: translate3d(1%, 1%, 0); opacity: 1; }
+}
 
+/* Moving mountain scenery */
 .mountains {
   position: fixed;
   inset: 0;
@@ -91,13 +86,14 @@ body::before {
 .mountain {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 100%;
+  left: -3%;
+  width: 106%;
+  will-change: transform;
 }
 
 .back {
   height: 48%;
-  background: #648ba0;
+  background: #64101b;
 
   clip-path: polygon(
     0 55%, 12% 30%, 23% 52%,
@@ -105,11 +101,13 @@ body::before {
     77% 50%, 89% 18%, 100% 35%,
     100% 100%, 0 100%
   );
+
+  animation: mountainBack 20s ease-in-out infinite alternate;
 }
 
 .middle {
   height: 35%;
-  background: #41696b;
+  background: #470811;
 
   clip-path: polygon(
     0 40%, 14% 65%, 28% 30%,
@@ -117,28 +115,45 @@ body::before {
     87% 25%, 100% 48%,
     100% 100%, 0 100%
   );
+
+  animation: mountainMiddle 16s ease-in-out infinite alternate;
 }
 
 .front {
   height: 22%;
-  background: #203b35;
+  background: #2a0309;
 
   clip-path: polygon(
     0 35%, 16% 65%, 31% 30%,
     48% 70%, 64% 25%, 82% 60%,
     100% 30%, 100% 100%, 0 100%
   );
+
+  animation: mountainFront 13s ease-in-out infinite alternate;
+}
+
+@keyframes mountainBack {
+  from { transform: translateX(-1.5%); }
+  to   { transform: translateX(1.5%); }
+}
+
+@keyframes mountainMiddle {
+  from { transform: translateX(1.5%); }
+  to   { transform: translateX(-1.5%); }
+}
+
+@keyframes mountainFront {
+  from { transform: translateX(-1%); }
+  to   { transform: translateX(1%); }
 }
 
 /* Main layout */
-
 .container {
   position: relative;
   z-index: 1;
 
   width: 100%;
   max-width: 1600px;
-
   padding: 24px 40px;
 
   display: flex;
@@ -151,21 +166,15 @@ body::before {
 }
 
 /* Church logo */
-
 .church-logo {
   width: clamp(80px, 11vh, 140px);
   height: clamp(80px, 11vh, 140px);
-
   object-fit: contain;
   margin-bottom: 8px;
-
-  filter: drop-shadow(
-    0 4px 10px rgba(0,0,0,.2)
-  );
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.45));
 }
 
 /* Church name */
-
 .church-name {
   font-family: Georgia, serif;
   font-size: clamp(18px, 2.4vw, 32px);
@@ -173,67 +182,54 @@ body::before {
   letter-spacing: 3px;
   line-height: 1.35;
   text-transform: uppercase;
-
   margin-bottom: 12px;
 
-  color: var(--navy);
-
-  text-shadow: 0 2px 5px rgba(255,255,255,.4);
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.85);
 }
 
 /* Welcome heading */
-
 h1 {
-  font-family:
-    "Brush Script MT",
-    "Segoe Script",
-    cursive;
-
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(45px, 7vw, 105px);
-  font-weight: 500;
-  font-style: italic;
+  font-weight: 800;
   line-height: 1.05;
-
-  color: var(--navy);
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0,0,0,.85);
   margin-bottom: 10px;
 }
 
 /* Welcome subtitle */
-
 .subtitle {
   font-family: Georgia, serif;
   font-size: clamp(16px, 2vw, 27px);
   font-style: italic;
+  font-weight: 600;
   line-height: 1.4;
-
-  color: #10233e;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.95);
   margin-bottom: 25px;
 }
 
 /* Countdown heading */
-
 .countdown-heading {
   font-family: Arial, sans-serif;
   font-size: clamp(12px, 1.4vw, 18px);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 3px;
-
-  color: var(--navy);
-
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.95);
   margin-bottom: 10px;
   text-align: center;
 }
 
 /* Countdown */
-
 .countdown {
   display: flex;
   justify-content: center;
   align-items: center;
-
   width: 100%;
   gap: clamp(8px, 1.5vw, 20px);
-
   margin-bottom: 20px;
 }
 
@@ -241,22 +237,20 @@ h1 {
   flex: 1;
   max-width: 250px;
   min-width: 0;
-
   padding: 15px 8px;
 
   border: 2px solid #ffdc68;
   border-radius: 18px;
 
-  background:
-    linear-gradient(
-      180deg,
-      rgba(20,20,25,.94),
-      rgba(5,10,20,.88)
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(20,20,25,.97),
+    rgba(5,10,20,.96)
+  );
 
   box-shadow:
     0 0 10px rgba(255,217,91,.75),
-    0 5px 20px rgba(0,0,0,.25),
+    0 5px 20px rgba(0,0,0,.45),
     inset 0 0 10px rgba(255,255,255,.08);
 }
 
@@ -264,88 +258,81 @@ h1 {
   font-size: clamp(45px, 7vw, 105px);
   font-weight: 800;
   line-height: 1.05;
-
-  color: #fffdf5;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8);
 }
 
 .label {
   margin-top: 8px;
-
   font-family: Georgia, serif;
   font-size: clamp(11px, 1.5vw, 22px);
   font-weight: bold;
   letter-spacing: 2px;
   text-transform: uppercase;
-
   color: var(--gold);
+  text-shadow: 0 2px 5px rgba(0,0,0,.85);
 }
 
-/* Combined Sunday service schedule */
-
+/* Service schedule */
 .service-schedule {
   display: flex;
   justify-content: center;
   align-items: center;
-
   width: 100%;
   max-width: 1000px;
-
   margin: 0 auto 25px;
 }
 
 .service-info {
   display: inline-flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 6px;
 
   width: 100%;
   min-height: 60px;
-
   padding: 12px 25px;
 
-  border-radius: 50px;
-  border: 1px solid #ffdf79;
+  border-radius: 28px;
+  border: 2px solid #ffdf79;
+  background: rgba(35, 2, 8, .97);
 
-  background:
-    linear-gradient(
-      180deg,
-      #fff1a7,
-      #f5c34e
-    );
-
-  color: var(--navy);
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0,0,0,.85);
 
   font-family: Georgia, serif;
   font-size: clamp(15px, 2.2vw, 30px);
   font-weight: bold;
   text-align: center;
-
   white-space: nowrap;
 
   box-shadow:
-    0 4px 15px rgba(0,0,0,.15),
-    inset 0 1px 4px rgba(255,255,255,.8);
+    0 4px 15px rgba(0,0,0,.35),
+    inset 0 1px 4px rgba(255,255,255,.25);
+}
+
+.schedule-line {
+  display: block;
+  line-height: 1.35;
 }
 
 /* Footer */
-
 .footer {
   width: 100%;
-
   padding-top: 12px;
-  border-top: 1px solid rgba(255,255,255,.65);
+  border-top: 1px solid rgba(255,255,255,.8);
 
   font-size: clamp(10px, 1.4vw, 17px);
   font-weight: bold;
   letter-spacing: clamp(2px, .6vw, 7px);
 
-  color: #fff9ec;
-  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.95);
 }
 
-/* Responsive layout */
-
+/* Mobile layout */
 @media (max-width: 650px) {
   .container {
     padding: 18px;
@@ -372,14 +359,21 @@ h1 {
     padding: 12px;
   }
 }
+
+/* Respect reduced-motion accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body::before,
+  .mountain {
+    animation: none;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- Mountains -->
-
-<div class="mountains">
+<div class="mountains" aria-hidden="true">
   <div class="mountain back"></div>
   <div class="mountain middle"></div>
   <div class="mountain front"></div>
@@ -387,22 +381,16 @@ h1 {
 
 <main class="container">
 
-  <!-- Church logo -->
-
   <img
-    src="c:\Users\User\Downloads\church-logo-transparent.png"
+    src="church-logo-transparent.png"
     alt="The Potter's House Church Logo"
     class="church-logo"
   >
-
-  <!-- Church name -->
 
   <div class="church-name">
     The Potter's House<br>
     Christian Fellowship Church
   </div>
-
-  <!-- Welcome message -->
 
   <h1>Welcome to Church</h1>
 
@@ -410,16 +398,11 @@ h1 {
     We are glad you are here.
   </p>
 
-  <!-- Countdown heading -->
-
   <div class="countdown-heading" id="countdown-heading">
     THE SERVICE WILL BEGIN IN
   </div>
 
-  <!-- Live countdown -->
-
-  <section class="countdown">
-
+  <section class="countdown" aria-label="Countdown to the next Sunday service">
     <div class="time-box">
       <div class="number" id="days">00</div>
       <div class="label">Days</div>
@@ -439,20 +422,19 @@ h1 {
       <div class="number" id="seconds">00</div>
       <div class="label">Seconds</div>
     </div>
-
   </section>
 
-  <!-- Combined Sunday service schedule -->
-
   <div class="service-schedule">
-
     <div class="service-info">
-      EVERY SUNDAY | 10:00 AM & 7:00 PM
+      <span class="schedule-line">
+        EVERY SUNDAY | 10:00 AM &amp; 7:00 PM
+      </span>
+
+      <span class="schedule-line">
+        WEDNESDAY | 7:00 PM
+      </span>
     </div>
-
   </div>
-
-  <!-- Footer -->
 
   <div class="footer">
     COME WITH A HEART READY TO WORSHIP
@@ -461,11 +443,6 @@ h1 {
 </main>
 
 <script>
-
-// ==========================================
-// SERVICE SCHEDULE
-// ==========================================
-
 const SERVICES = [
   {
     name: "Morning Worship Service",
@@ -479,41 +456,20 @@ const SERVICES = [
   }
 ];
 
-
-// ==========================================
-// COUNTDOWN SETTINGS
-// ==========================================
-
-const COUNTDOWN_MINUTES = 15;
-
-const COUNTDOWN_DURATION =
-  COUNTDOWN_MINUTES * 60 * 1000;
-
-
-// ==========================================
-// FIND THE NEXT SERVICE
-// ==========================================
-
 function getNextService() {
-
   const now = new Date();
-
   let nextService = null;
 
   for (let day = 0; day <= 7; day++) {
-
     const date = new Date(now);
-
     date.setDate(now.getDate() + day);
 
     // Sunday only
-
     if (date.getDay() !== 0) {
       continue;
     }
 
     for (const service of SERVICES) {
-
       const target = new Date(date);
 
       target.setHours(
@@ -523,8 +479,6 @@ function getNextService() {
         0
       );
 
-      // Find the next upcoming service
-
       if (
         target > now &&
         (
@@ -532,50 +486,30 @@ function getNextService() {
           target < nextService.time
         )
       ) {
-
         nextService = {
           time: target,
           name: service.name
         };
-
       }
-
     }
-
   }
 
   return nextService;
 }
 
-
-// ==========================================
-// FORMAT NUMBERS
-// ==========================================
-
 function pad(number) {
   return String(number).padStart(2, "0");
 }
 
-
-// ==========================================
-// UPDATE COUNTDOWN
-// ==========================================
-
 function updateCountdown() {
-
   const now = new Date();
-
   const nextService = getNextService();
 
   if (!nextService) {
     return;
   }
 
-  const serviceTime = nextService.time;
-
-  const difference = serviceTime - now;
-
-  // Calculate remaining time
+  const difference = nextService.time - now;
 
   const days = Math.floor(
     difference / (1000 * 60 * 60 * 24)
@@ -593,54 +527,17 @@ function updateCountdown() {
     (difference / 1000) % 60
   );
 
-  // Display countdown
+  document.getElementById("days").textContent = pad(days);
+  document.getElementById("hours").textContent = pad(hours);
+  document.getElementById("minutes").textContent = pad(minutes);
+  document.getElementById("seconds").textContent = pad(seconds);
 
-  document.getElementById("days").textContent =
-    pad(days);
-
-  document.getElementById("hours").textContent =
-    pad(hours);
-
-  document.getElementById("minutes").textContent =
-    pad(minutes);
-
-  document.getElementById("seconds").textContent =
-    pad(seconds);
-
-  // Update countdown heading
-
-  const heading =
-    document.getElementById("countdown-heading");
-
-  const minutesUntilService =
-    difference / 60000;
-
-  if (
-    minutesUntilService <= COUNTDOWN_MINUTES &&
-    minutesUntilService > 0
-  ) {
-
-    heading.textContent =
-      "THE SERVICE WILL BEGIN IN";
-
-  } else {
-
-    heading.textContent =
-      "THE SERVICE WILL BEGIN IN";
-
-  }
-
+  document.getElementById("countdown-heading").textContent =
+    "THE SERVICE WILL BEGIN IN";
 }
 
-
-// ==========================================
-// START COUNTDOWN
-// ==========================================
-
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
-
 </script>
 
 </body>
