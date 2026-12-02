@@ -544,9 +544,7 @@ function updateCountdown() {
   document.getElementById("seconds").textContent = pad(seconds);
 
   document.getElementById("countdown-heading").textContent =
-    difference <= 15 * 60 * 1000
-      ? "THE SERVICE WILL BEGIN IN"
-      : "NEXT SERVICE IN";
+  "THE SERVICE WILL BEGIN IN";
 }
 
 updateCountdown();
