@@ -402,7 +402,7 @@ h1 {
     THE SERVICE WILL BEGIN IN
   </div>
 
-  <section class="countdown" aria-label="Countdown to the next Sunday service">
+  <section class="countdown" aria-label="Countdown to the next church service">
     <div class="time-box">
       <div class="number" id="days">00</div>
       <div class="label">Days</div>
@@ -445,12 +445,20 @@ h1 {
 <script>
 const SERVICES = [
   {
-    name: "Morning Worship Service",
+    name: "Sunday Morning Worship Service",
+    day: 0,
     hour: 10,
     minute: 0
   },
   {
-    name: "Evening Worship Service",
+    name: "Sunday Evening Worship Service",
+    day: 0,
+    hour: 19,
+    minute: 0
+  },
+  {
+    name: "Wednesday Worship Service",
+    day: 3,
     hour: 19,
     minute: 0
   }
@@ -460,16 +468,17 @@ function getNextService() {
   const now = new Date();
   let nextService = null;
 
+  // Tingnan ang susunod na 7 araw para mahanap
+  // ang pinakamalapit na Sunday o Wednesday service.
   for (let day = 0; day <= 7; day++) {
     const date = new Date(now);
     date.setDate(now.getDate() + day);
 
-    // Sunday only
-    if (date.getDay() !== 0) {
-      continue;
-    }
-
     for (const service of SERVICES) {
+      if (date.getDay() !== service.day) {
+        continue;
+      }
+
       const target = new Date(date);
 
       target.setHours(
@@ -479,12 +488,14 @@ function getNextService() {
         0
       );
 
+      // Huwag isama ang service na lumipas na.
+      if (target <= now) {
+        continue;
+      }
+
       if (
-        target > now &&
-        (
-          nextService === null ||
-          target < nextService.time
-        )
+        nextService === null ||
+        target < nextService.time
       ) {
         nextService = {
           time: target,
@@ -533,7 +544,9 @@ function updateCountdown() {
   document.getElementById("seconds").textContent = pad(seconds);
 
   document.getElementById("countdown-heading").textContent =
-    "THE SERVICE WILL BEGIN IN";
+    difference <= 15 * 60 * 1000
+      ? "THE SERVICE WILL BEGIN IN"
+      : "NEXT SERVICE IN";
 }
 
 updateCountdown();
