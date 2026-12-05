@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -343,14 +344,14 @@ h1 {
   }
 
   .countdown {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    justify-content: center;
     gap: 10px;
   }
 
   .time-box {
     width: 100%;
-    max-width: none;
+    max-width: 250px;
   }
 
   .service-info {
@@ -403,15 +404,6 @@ h1 {
   </div>
 
   <section class="countdown" aria-label="Countdown to the next church service">
-    <div class="time-box">
-      <div class="number" id="days">00</div>
-      <div class="label">Days</div>
-    </div>
-
-    <div class="time-box">
-      <div class="number" id="hours">00</div>
-      <div class="label">Hours</div>
-    </div>
 
     <div class="time-box">
       <div class="number" id="minutes">00</div>
@@ -422,6 +414,7 @@ h1 {
       <div class="number" id="seconds">00</div>
       <div class="label">Seconds</div>
     </div>
+
   </section>
 
   <div class="service-schedule">
@@ -443,112 +436,136 @@ h1 {
 </main>
 
 <script>
+
+// ======================================
+// PHILIPPINE TIME COUNTDOWN
+// Timezone: Asia/Manila (UTC+8)
+// ======================================
+
+const PH_TIME_OFFSET = 8 * 60 * 60 * 1000;
+
+// Get current Philippine time
+function getPhilippineTime() {
+  return new Date(Date.now() + PH_TIME_OFFSET);
+}
+
+// Convert Philippine time into timestamp
+function makePhilippineTimestamp(date, hour, minute) {
+
+  return Date.UTC(
+    date.getUTCFullYear(),
+    date.getUTCMonth(),
+    date.getUTCDate(),
+    hour,
+    minute,
+    0,
+    0
+  ) - PH_TIME_OFFSET;
+
+}
+
+// Service countdown schedule
 const SERVICES = [
+
+  // Sunday Morning: 9:00AM - 10:00 AM
   {
-    name: "Sunday Morning Worship Service",
     day: 0,
-    hour: 10,
-    minute: 0
+    startHour: 9,
+    startMinute: 0,
+    serviceHour: 10,
+    serviceMinute: 0
   },
+
+  // Sunday Evening: 6:00 PM - 7:00 PM
   {
-    name: "Sunday Evening Worship Service",
     day: 0,
-    hour: 19,
-    minute: 0
+    startHour: 18,
+    startMinute: 0,
+    serviceHour: 19,
+    serviceMinute: 0
   },
+
+  // Wednesday Evening: 6:00 PM - 7:00 PM
   {
-    name: "Wednesday Worship Service",
     day: 3,
-    hour: 19,
-    minute: 0
+    startHour: 18,
+    startMinute: 0,
+    serviceHour: 19,
+    serviceMinute: 0
   }
+
 ];
 
-function getNextService() {
-  const now = new Date();
-  let nextService = null;
-
-  // Tingnan ang susunod na 7 araw para mahanap
-  // ang pinakamalapit na Sunday o Wednesday service.
-  for (let day = 0; day <= 7; day++) {
-    const date = new Date(now);
-    date.setDate(now.getDate() + day);
-
-    for (const service of SERVICES) {
-      if (date.getDay() !== service.day) {
-        continue;
-      }
-
-      const target = new Date(date);
-
-      target.setHours(
-        service.hour,
-        service.minute,
-        0,
-        0
-      );
-
-      // Huwag isama ang service na lumipas na.
-      if (target <= now) {
-        continue;
-      }
-
-      if (
-        nextService === null ||
-        target < nextService.time
-      ) {
-        nextService = {
-          time: target,
-          name: service.name
-        };
-      }
-    }
-  }
-
-  return nextService;
-}
-
-function pad(number) {
-  return String(number).padStart(2, "0");
-}
-
+// Update countdown
 function updateCountdown() {
-  const now = new Date();
-  const nextService = getNextService();
 
-  if (!nextService) {
-    return;
+  const now = Date.now();
+  const phNow = getPhilippineTime();
+
+  let remainingTime = 0;
+
+  // Check today's service schedule
+  for (const service of SERVICES) {
+
+    // Check if today is the scheduled service day
+    if (phNow.getUTCDay() !== service.day) {
+      continue;
+    }
+
+    // Countdown start time
+    const startTime = makePhilippineTimestamp(
+      phNow,
+      service.startHour,
+      service.startMinute
+    );
+
+    // Actual service time
+    const serviceTime = makePhilippineTimestamp(
+      phNow,
+      service.serviceHour,
+      service.serviceMinute
+    );
+
+    // Run countdown only within the scheduled period
+    if (now >= startTime && now < serviceTime) {
+
+      remainingTime = serviceTime - now;
+
+      break;
+    }
+
   }
 
-  const difference = nextService.time - now;
-
-  const days = Math.floor(
-    difference / (1000 * 60 * 60 * 24)
-  );
-
-  const hours = Math.floor(
-    (difference / (1000 * 60 * 60)) % 24
-  );
-
+  // Calculate minutes
   const minutes = Math.floor(
-    (difference / (1000 * 60)) % 60
+    remainingTime / 60000
   );
 
+  // Calculate seconds
   const seconds = Math.floor(
-    (difference / 1000) % 60
+    (remainingTime % 60000) / 1000
   );
 
-  document.getElementById("days").textContent = pad(days);
-  document.getElementById("hours").textContent = pad(hours);
-  document.getElementById("minutes").textContent = pad(minutes);
-  document.getElementById("seconds").textContent = pad(seconds);
+  // Display minutes
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
 
+  // Display seconds
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+  // Keep original countdown heading
   document.getElementById("countdown-heading").textContent =
-  "THE SERVICE WILL BEGIN IN";
+    "THE SERVICE WILL BEGIN IN";
+
 }
 
+// Run immediately
 updateCountdown();
+
+// Refresh every second
 setInterval(updateCountdown, 1000);
+
 </script>
 
 </body>
